@@ -1,0 +1,21 @@
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th>Question</th><th>Answer</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (f of faqs; track f._id) {
+        <tr>
+          <td><strong>{{ f.question }}</strong></td>
+          <td class="clamp">{{ f.answer }}</td>
+          <td class="actions">
+            <button type="button" class="link-btn" (click)="edit.emit(f)">Edit</button>
+            <button type="button" class="link-btn text-danger" (click)="remove.emit(f)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="3" class="muted center">No questions yet</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,15 @@
+<div class="card card-pad">
+  @if (bars.length) {
+    <div class="bars">
+      @for (b of bars; track b.label) {
+        <div class="bar-col">
+          <span class="bar-value">{{ b.total | number: '1.0-0' }}</span>
+          <div class="bar" [style.height.%]="b.height"></div>
+          <span class="bar-label">{{ b.label }}</span>
+        </div>
+      }
+    </div>
+  } @else {
+    <p class="muted center">No sales in this period</p>
+  }
+</div>

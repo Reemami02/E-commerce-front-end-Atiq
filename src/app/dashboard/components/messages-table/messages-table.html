@@ -1,0 +1,35 @@
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th></th><th>From</th><th>Message</th><th>Date</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (m of messages; track m._id) {
+        <tr [class.row-unseen]="!m.isSeen">
+          <td>
+            @if (!m.isSeen) {
+              <span class="dot dot-info" title="New"></span>
+            }
+          </td>
+          <td>
+            <strong>{{ m.name }}</strong>
+            <div class="muted small">{{ m.email }}</div>
+          </td>
+          <td class="clamp">{{ m.message }}</td>
+          <td>{{ m.createdAt | date: 'mediumDate' }}</td>
+          <td>
+            <select class="select-sm" #s (change)="change(m, s.value)">
+              <option value="Pending" [selected]="m.status === 'Pending'">Pending</option>
+              <option value="Rejected" [selected]="m.status === 'Rejected'">Rejected</option>
+            </select>
+          </td>
+          <td class="actions">
+            <button type="button" class="link-btn" (click)="read.emit(m)">Read</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="6" class="muted center">No messages</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

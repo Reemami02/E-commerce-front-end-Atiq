@@ -1,0 +1,16 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <app-form-field label="Question" [error]="err(form.controls.question)">
+    <input type="text" formControlName="question" />
+  </app-form-field>
+
+  <app-form-field label="Answer" [error]="err(form.controls.answer)">
+    <textarea rows="4" formControlName="answer"></textarea>
+  </app-form-field>
+
+  <div class="row">
+    <button type="submit" class="btn btn-primary" [disabled]="busy">
+      {{ busy ? 'Saving...' : 'Save' }}
+    </button>
+    <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</form>

@@ -1,0 +1,11 @@
+<div class="card card-pad stack">
+  <h3>Create a backup</h3>
+  <p class="muted small">
+    Saves a copy of the whole database on the server (inside the backups folder). It may take a few seconds.
+  </p>
+  <div>
+    <button type="button" class="btn btn-primary" [disabled]="busy" (click)="create.emit()">
+      {{ busy ? 'Working...' : 'Create backup now' }}
+    </button>
+  </div>
+</div>

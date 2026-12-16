@@ -1,0 +1,47 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <h4>Header</h4>
+  <app-form-field label="Title"><input type="text" formControlName="hTitle" /></app-form-field>
+  <app-form-field label="Description"><textarea rows="2" formControlName="hDescription"></textarea></app-form-field>
+
+  <h4>Story</h4>
+  <app-form-field label="Title"><input type="text" formControlName="storyTitle" /></app-form-field>
+  <app-form-field label="Text" hint="Separate paragraphs with a blank line">
+    <textarea rows="5" formControlName="storyParagraphs"></textarea>
+  </app-form-field>
+  <app-form-field label="Image" hint="Leave empty to keep the current image">
+    <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="pickFile($event)" />
+  </app-form-field>
+
+  <h4>Mission and vision</h4>
+  <div class="form-grid">
+    <app-form-field label="Mission title"><input type="text" formControlName="mTitle" /></app-form-field>
+    <app-form-field label="Vision title"><input type="text" formControlName="vTitle" /></app-form-field>
+  </div>
+  <div class="form-grid">
+    <app-form-field label="Mission text"><textarea rows="3" formControlName="mDescription"></textarea></app-form-field>
+    <app-form-field label="Vision text"><textarea rows="3" formControlName="vDescription"></textarea></app-form-field>
+  </div>
+
+  <div class="row between">
+    <h4>Features</h4>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="addFeature()">Add feature</button>
+  </div>
+  @for (g of features.controls; track $index) {
+    <div class="feature-row" [formGroup]="g">
+      <input type="text" formControlName="icon" placeholder="Icon" class="icon-input" />
+      <input type="text" formControlName="title" placeholder="Title" />
+      <input type="text" formControlName="description" placeholder="Description" />
+      <button type="button" class="icon-btn" aria-label="Remove" (click)="removeFeature($index)">✕</button>
+    </div>
+  }
+
+  <h4>Closing banner</h4>
+  <app-form-field label="Title"><input type="text" formControlName="closingTitle" /></app-form-field>
+  <app-form-field label="Text"><textarea rows="2" formControlName="closingDescription"></textarea></app-form-field>
+
+  <div>
+    <button type="submit" class="btn btn-primary" [disabled]="busy">
+      {{ busy ? 'Saving...' : 'Save about page' }}
+    </button>
+  </div>
+</form>

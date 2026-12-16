@@ -1,0 +1,23 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <app-form-field label="Page">
+    <select formControlName="pageName" #p (change)="select(p.value)">
+      @for (n of names; track n) {
+        <option [value]="n" class="cap">{{ n }}</option>
+      }
+    </select>
+  </app-form-field>
+
+  <app-form-field label="Title" [error]="err(form.controls.title)">
+    <input type="text" formControlName="title" />
+  </app-form-field>
+
+  <app-form-field label="Content" hint="Separate paragraphs with a blank line" [error]="err(form.controls.content)">
+    <textarea rows="10" formControlName="content"></textarea>
+  </app-form-field>
+
+  <div>
+    <button type="submit" class="btn btn-primary" [disabled]="busy">
+      {{ busy ? 'Saving...' : 'Save page' }}
+    </button>
+  </div>
+</form>

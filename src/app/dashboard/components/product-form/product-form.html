@@ -1,0 +1,63 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <app-form-field label="Name" [error]="err(form.controls.name)">
+    <input type="text" formControlName="name" />
+  </app-form-field>
+
+  <app-form-field label="Description">
+    <textarea rows="3" formControlName="description"></textarea>
+  </app-form-field>
+
+  <div class="form-grid">
+    <app-form-field label="Price (EGP)" [error]="err(form.controls.price)">
+      <input type="number" formControlName="price" min="0" />
+    </app-form-field>
+
+    <app-form-field label="Stock" [error]="err(form.controls.stock)">
+      <input type="number" formControlName="stock" min="0" />
+    </app-form-field>
+  </div>
+
+  <div class="form-grid">
+    <app-form-field label="For">
+      <select formControlName="type" (change)="typeChanged()">
+        <option value="men">Men</option>
+        <option value="women">Women</option>
+      </select>
+    </app-form-field>
+
+    <app-form-field label="Category" [error]="err(form.controls.category)">
+      <select formControlName="category">
+        <option value="">Choose a category</option>
+        @for (c of visibleCategories; track c._id) {
+          <option [value]="c._id">{{ c.name }}</option>
+        }
+      </select>
+    </app-form-field>
+  </div>
+
+  <div class="form-grid">
+    <app-form-field label="Season">
+      <select formControlName="season">
+        <option value="all">All seasons</option>
+        <option value="summer">Summer</option>
+        <option value="winter">Winter</option>
+      </select>
+    </app-form-field>
+
+    <app-form-field label="Image" [hint]="product ? 'Leave empty to keep the current image' : ''">
+      <input type="file" accept=".jpg,.jpeg,.png,.webp" (change)="pickFile($event)" />
+    </app-form-field>
+  </div>
+
+  <label class="check">
+    <input type="checkbox" formControlName="isNewArrival" />
+    <span>Show in new arrivals</span>
+  </label>
+
+  <div class="row">
+    <button type="submit" class="btn btn-primary" [disabled]="busy">
+      {{ busy ? 'Saving...' : product ? 'Save changes' : 'Add product' }}
+    </button>
+    <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</form>

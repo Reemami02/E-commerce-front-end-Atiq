@@ -1,0 +1,30 @@
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th>Order</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (o of orders; track o._id) {
+        <tr>
+          <td><strong>{{ shortId(o._id) }}</strong></td>
+          <td>{{ customer(o) }}</td>
+          <td>{{ o.createdAt | date: 'mediumDate' }}</td>
+          <td>{{ o.items.length }}</td>
+          <td>{{ o.total | number: '1.0-2' }} EGP</td>
+          <td>
+            <select class="select-sm" #s (change)="change(o, s.value)">
+              @for (st of statuses; track st) {
+                <option [value]="st" [selected]="st === o.status">{{ st }}</option>
+              }
+            </select>
+          </td>
+          <td class="actions">
+            <button type="button" class="link-btn" (click)="view.emit(o)">Details</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="7" class="muted center">No orders found</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

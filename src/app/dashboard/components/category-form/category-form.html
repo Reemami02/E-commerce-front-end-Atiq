@@ -1,0 +1,28 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <app-form-field label="Name" [error]="err(form.controls.name)">
+    <input type="text" formControlName="name" />
+  </app-form-field>
+
+  <app-form-field label="For">
+    <select formControlName="type" (change)="typeChanged()">
+      <option value="men">Men</option>
+      <option value="women">Women</option>
+    </select>
+  </app-form-field>
+
+  <app-form-field label="Parent category" hint="Optional - leave empty for a main category">
+    <select formControlName="parentCategory">
+      <option value="">None</option>
+      @for (c of parents; track c._id) {
+        <option [value]="c._id">{{ c.name }}</option>
+      }
+    </select>
+  </app-form-field>
+
+  <div class="row">
+    <button type="submit" class="btn btn-primary" [disabled]="busy">
+      {{ busy ? 'Saving...' : category ? 'Save changes' : 'Add category' }}
+    </button>
+    <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</form>

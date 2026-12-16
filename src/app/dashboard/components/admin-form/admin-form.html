@@ -1,0 +1,30 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <app-form-field label="Name" [error]="err(form.controls.name)">
+    <input type="text" formControlName="name" />
+  </app-form-field>
+
+  <app-form-field label="Email" [error]="err(form.controls.email)">
+    <input type="email" formControlName="email" />
+  </app-form-field>
+
+  <div class="form-grid">
+    <app-form-field label="Phone" [error]="err(form.controls.phone, 'Phone must be 11 digits')">
+      <input type="tel" formControlName="phone" />
+    </app-form-field>
+
+    <app-form-field label="Age" [error]="err(form.controls.age)">
+      <input type="number" formControlName="age" min="1" />
+    </app-form-field>
+  </div>
+
+  <app-form-field label="Password" [error]="err(form.controls.password)">
+    <input type="password" formControlName="password" />
+  </app-form-field>
+
+  <div class="row">
+    <button type="submit" class="btn btn-primary" [disabled]="busy">
+      {{ busy ? 'Creating...' : 'Create admin' }}
+    </button>
+    <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</form>

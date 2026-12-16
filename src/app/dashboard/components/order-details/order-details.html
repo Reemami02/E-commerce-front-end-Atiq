@@ -1,0 +1,19 @@
+<div class="stack">
+  <div class="row between">
+    <span class="muted small">{{ order.createdAt | date: 'medium' }}</span>
+    <app-status-badge [status]="order.status"></app-status-badge>
+  </div>
+
+  <dl class="info-list">
+    <div><dt>Customer</dt><dd>{{ customerName(order) }}</dd></div>
+    <div><dt>Phone</dt><dd>{{ order.phone }}</dd></div>
+    <div><dt>Address</dt><dd>{{ order.address }}</dd></div>
+  </dl>
+
+  <app-order-items [items]="order.items"></app-order-items>
+
+  <div class="row between total-row">
+    <span>Total</span>
+    <strong>{{ order.total | number: '1.0-2' }} EGP</strong>
+  </div>
+</div>

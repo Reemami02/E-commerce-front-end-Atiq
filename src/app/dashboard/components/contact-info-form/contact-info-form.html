@@ -1,0 +1,24 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="form-grid">
+    <app-form-field label="Email" [error]="err(form.controls.email)">
+      <input type="email" formControlName="email" />
+    </app-form-field>
+    <app-form-field label="Phone" [error]="err(form.controls.phone)">
+      <input type="text" formControlName="phone" />
+    </app-form-field>
+  </div>
+
+  <app-form-field label="Address" [error]="err(form.controls.address)">
+    <input type="text" formControlName="address" />
+  </app-form-field>
+
+  <app-form-field label="Facebook link"><input type="url" formControlName="facebookLink" /></app-form-field>
+  <app-form-field label="Instagram link"><input type="url" formControlName="instagramLink" /></app-form-field>
+  <app-form-field label="Twitter link"><input type="url" formControlName="twitterLink" /></app-form-field>
+
+  <div>
+    <button type="submit" class="btn btn-primary" [disabled]="busy">
+      {{ busy ? 'Saving...' : 'Save contact info' }}
+    </button>
+  </div>
+</form>

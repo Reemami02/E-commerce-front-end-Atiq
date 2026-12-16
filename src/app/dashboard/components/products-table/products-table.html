@@ -1,0 +1,42 @@
+<div class="table-wrap">
+  <table class="table">
+    <thead>
+      <tr><th></th><th>Name</th><th>For</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr>
+    </thead>
+    <tbody>
+      @for (p of products; track p._id) {
+        <tr>
+          <td>
+            <div class="thumb">
+              @if (p.image) {
+                <img [src]="image(p.image)" [alt]="p.name" />
+              }
+            </div>
+          </td>
+          <td>
+            <strong>{{ p.name }}</strong>
+            @if (p.isNewArrival) {
+              <span class="badge badge-info">New</span>
+            }
+          </td>
+          <td>{{ p.type | titlecase }}</td>
+          <td>{{ categoryName(p) }}</td>
+          <td>{{ p.price | number: '1.0-2' }}</td>
+          <td>
+            @if (p.stock > 0) {
+              {{ p.stock }}
+            } @else {
+              <span class="badge badge-danger">Out</span>
+            }
+          </td>
+          <td class="actions">
+            <button type="button" class="link-btn" (click)="edit.emit(p)">Edit</button>
+            <button type="button" class="link-btn text-danger" (click)="remove.emit(p)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td colspan="7" class="muted center">No products yet</td></tr>
+      }
+    </tbody>
+  </table>
+</div>
