@@ -1,0 +1,35 @@
+<app-auth-card title="Create account" subtitle="Join us and discover your style">
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="stack">
+    <app-form-field label="Name" [error]="err(signupForm.controls.name)">
+      <input type="text" formControlName="name" placeholder="Your full name" />
+    </app-form-field>
+
+    <app-form-field label="Email" [error]="err(signupForm.controls.email)">
+      <input type="email" formControlName="email" placeholder="you@example.com" />
+    </app-form-field>
+
+    <div class="form-grid">
+      <app-form-field label="Phone" [error]="err(signupForm.controls.phone, 'Phone must be 11 digits')">
+        <input type="tel" formControlName="phone" placeholder="01xxxxxxxxx" />
+      </app-form-field>
+
+      <app-form-field label="Age" [error]="err(signupForm.controls.age)">
+        <input type="number" formControlName="age" min="1" />
+      </app-form-field>
+    </div>
+
+    <app-form-field label="Password" [error]="err(signupForm.controls.password)">
+      <input type="password" formControlName="password" placeholder="At least 6 characters" />
+    </app-form-field>
+
+    @if (errorMessage) {
+      <p class="alert alert-danger">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+      {{ loading ? 'Please wait...' : 'Create account' }}
+    </button>
+  </form>
+
+  <p footer>Already have an account? <a routerLink="/login">Login</a></p>
+</app-auth-card>

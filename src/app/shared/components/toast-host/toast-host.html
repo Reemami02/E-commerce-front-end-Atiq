@@ -1,0 +1,7 @@
+<div class="toast-host">
+  @for (t of toasts; track t.id) {
+    <div class="toast" [class.toast-error]="t.type === 'error'" (click)="toast.dismiss(t.id)">
+      {{ t.message }}
+    </div>
+  }
+</div>

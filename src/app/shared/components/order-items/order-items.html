@@ -1,0 +1,16 @@
+<div class="order-items">
+  @for (item of items; track $index) {
+    <div class="order-item">
+      <div class="thumb">
+        @if (image(item)) {
+          <img [src]="image(item)" [alt]="name(item)" />
+        }
+      </div>
+      <div class="grow">
+        <strong>{{ name(item) }}</strong>
+        <div class="muted small">{{ item.quantity }} × {{ item.price | number: '1.0-2' }} EGP</div>
+      </div>
+      <strong>{{ item.quantity * item.price | number: '1.0-2' }} EGP</strong>
+    </div>
+  }
+</div>

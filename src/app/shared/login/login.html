@@ -1,0 +1,21 @@
+<app-auth-card title="Welcome back" subtitle="Login to continue shopping">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="stack">
+    <app-form-field label="Email" [error]="err(form.controls.email)">
+      <input type="email" formControlName="email" placeholder="you@example.com" />
+    </app-form-field>
+
+    <app-form-field label="Password" [error]="err(form.controls.password)">
+      <input type="password" formControlName="password" placeholder="Your password" />
+    </app-form-field>
+
+    @if (errorMessage) {
+      <p class="alert alert-danger">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+      {{ loading ? 'Please wait...' : 'Login' }}
+    </button>
+  </form>
+
+  <p footer>Don't have an account? <a routerLink="/signup">Sign up</a></p>
+</app-auth-card>

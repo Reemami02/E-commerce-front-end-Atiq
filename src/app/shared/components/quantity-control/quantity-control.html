@@ -1,0 +1,5 @@
+<div class="qty">
+  <button type="button" [disabled]="busy || value <= min" (click)="decrease.emit()">−</button>
+  <span>{{ value }}</span>
+  <button type="button" [disabled]="busy || (max !== null && value >= max!)" (click)="increase.emit()">+</button>
+</div>

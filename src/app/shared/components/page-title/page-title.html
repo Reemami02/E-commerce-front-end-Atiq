@@ -1,0 +1,14 @@
+<div class="page-title" [class.center]="center" [class.page-title-sm]="small">
+  <div>
+    @if (eyebrow) {
+      <span class="eyebrow">{{ eyebrow }}</span>
+    }
+    <h2 class="title">{{ title }}</h2>
+    @if (subtitle) {
+      <p class="subtitle">{{ subtitle }}</p>
+    }
+  </div>
+  <div class="page-title-actions">
+    <ng-content></ng-content>
+  </div>
+</div>

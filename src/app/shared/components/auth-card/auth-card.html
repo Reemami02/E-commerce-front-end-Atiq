@@ -1,0 +1,15 @@
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <app-brand-logo></app-brand-logo>
+    </div>
+    <h2>{{ title }}</h2>
+    @if (subtitle) {
+      <p class="muted">{{ subtitle }}</p>
+    }
+    <ng-content></ng-content>
+    <div class="auth-foot">
+      <ng-content select="[footer]"></ng-content>
+    </div>
+  </div>
+</div>

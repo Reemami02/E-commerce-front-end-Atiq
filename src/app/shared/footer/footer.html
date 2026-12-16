@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <app-brand-logo [light]="true"></app-brand-logo>
+      <p>Redefining everyday style. Discover timeless pieces made for the modern generation.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a routerLink="/products-list" [queryParams]="{ type: 'men' }">Men</a>
+      <a routerLink="/products-list" [queryParams]="{ type: 'women' }">Women</a>
+      <a routerLink="/products-list">All products</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a routerLink="/about">About us</a>
+      <a routerLink="/faq">FAQ</a>
+      <a routerLink="/contactUs">Contact us</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a routerLink="/page/terms">Terms</a>
+      <a routerLink="/page/privacy">Privacy</a>
+      <a routerLink="/page/copyrights">Copyrights</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {{ currentYear }} ATIQ. All rights reserved.</p>
+    <p>Designed with style. Made for you.</p>
+  </div>
+</footer>
