@@ -1,0 +1,25 @@
+<div class="card card-pad stack">
+  <h3>Get in touch</h3>
+
+  @if (info; as i) {
+    <dl class="info-list">
+      <div><dt>Email</dt><dd>{{ i.email }}</dd></div>
+      <div><dt>Phone</dt><dd>{{ i.phone }}</dd></div>
+      <div><dt>Address</dt><dd>{{ i.address }}</dd></div>
+    </dl>
+
+    <div class="row">
+      @if (i.facebookLink) {
+        <a class="link-btn" [href]="i.facebookLink" target="_blank" rel="noopener">Facebook</a>
+      }
+      @if (i.instagramLink) {
+        <a class="link-btn" [href]="i.instagramLink" target="_blank" rel="noopener">Instagram</a>
+      }
+      @if (i.twitterLink) {
+        <a class="link-btn" [href]="i.twitterLink" target="_blank" rel="noopener">Twitter</a>
+      }
+    </div>
+  } @else {
+    <p class="muted">Contact details will be available soon. You can still send us a message.</p>
+  }
+</div>

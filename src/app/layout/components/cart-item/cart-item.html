@@ -1,0 +1,38 @@
+<div class="cart-item card" [class.unavailable]="!available">
+  <div class="thumb thumb-lg">
+    @if (image) {
+      <img [src]="image" [alt]="product?.name" />
+    }
+  </div>
+
+  <div class="grow stack stack-sm">
+    <strong>{{ product?.name ?? 'Unavailable product' }}</strong>
+
+    @if (available) {
+      <span class="muted small">{{ unitPrice | number: '1.0-2' }} EGP each</span>
+      @if (item.isPriceChanged) {
+        <span class="badge badge-warn">Price changed (was {{ item.oldPrice }} EGP)</span>
+      }
+    } @else {
+      <span class="small text-danger">{{ item.message }}</span>
+    }
+
+    <div class="row between">
+      @if (available) {
+        <app-quantity-control
+          [value]="item.quantity"
+          [min]="0"
+          [max]="product?.stock ?? null"
+          [busy]="busy"
+          (increase)="increase.emit(id)"
+          (decrease)="decrease.emit(id)"
+        ></app-quantity-control>
+        <strong>{{ lineTotal | number: '1.0-2' }} EGP</strong>
+      } @else {
+        <span class="muted small">Quantity {{ item.quantity }}</span>
+      }
+    </div>
+  </div>
+
+  <button type="button" class="icon-btn" aria-label="Remove" [disabled]="busy" (click)="remove.emit(item)">✕</button>
+</div>

@@ -1,0 +1,33 @@
+<aside class="card card-pad stack summary">
+  <h3>Summary</h3>
+
+  <div class="row between">
+    <span class="muted">Items</span>
+    <span>{{ cart.items.length }}</span>
+  </div>
+
+  <div class="row between total-row">
+    <span>Total</span>
+    <strong>{{ cart.totalPrice | number: '1.0-2' }} EGP</strong>
+  </div>
+
+  @if (hasUnavailable) {
+    <p class="alert alert-warn">Remove the unavailable items to continue.</p>
+  }
+
+  @if (hasPriceChange) {
+    <p class="alert alert-warn">Please confirm the new prices to continue.</p>
+  }
+
+  @if (guest) {
+    <p class="muted small">Please log in to place your order. Your cart will be kept.</p>
+    <button type="button" class="btn btn-primary btn-block" routerLink="/login">Login to checkout</button>
+  } @else {
+    <button type="button" class="btn btn-primary btn-block" routerLink="/checkout" [disabled]="busy || blocked">
+      Checkout
+    </button>
+  }
+  <button type="button" class="btn btn-ghost btn-block" [disabled]="busy" (click)="clear.emit()">
+    Clear cart
+  </button>
+</aside>

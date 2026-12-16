@@ -1,0 +1,9 @@
+<div class="faq-item" [class.open]="open">
+  <button type="button" class="faq-q" (click)="open = !open">
+    <span>{{ faq.question }}</span>
+    <span class="faq-sign">{{ open ? '−' : '+' }}</span>
+  </button>
+  @if (open) {
+    <p class="faq-a">{{ faq.answer }}</p>
+  }
+</div>

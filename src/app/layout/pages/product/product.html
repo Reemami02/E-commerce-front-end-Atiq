@@ -1,0 +1,19 @@
+<section class="container section">
+  <app-page-title
+    eyebrow="Shop"
+    title="Our products"
+    subtitle="Find something that fits your style."
+  ></app-page-title>
+
+  <div class="shop-layout">
+    <app-product-filters [filters]="filters" (changed)="applyFilters($event)"></app-product-filters>
+
+    <div>
+      @if (loading) {
+        <app-loader></app-loader>
+      } @else {
+        <app-list-products [products]="products"></app-list-products>
+      }
+    </div>
+  </div>
+</section>

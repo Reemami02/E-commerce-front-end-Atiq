@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="container header-row">
+    <app-brand-logo></app-brand-logo>
+
+    <nav class="nav" [class.open]="menuOpen" (click)="closeMenu()">
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/products-list" routerLinkActive="active">Shop</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/faq" routerLinkActive="active">FAQ</a>
+      <a routerLink="/contactUs" routerLinkActive="active">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <app-search-box></app-search-box>
+      <app-cart-link></app-cart-link>
+      <app-user-menu></app-user-menu>
+      <button type="button" class="menu-toggle" aria-label="Menu" (click)="toggleMenu()">☰</button>
+    </div>
+  </div>
+</header>

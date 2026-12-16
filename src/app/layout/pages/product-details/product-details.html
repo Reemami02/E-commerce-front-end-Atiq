@@ -1,0 +1,20 @@
+<section class="container section">
+  <a routerLink="/products-list" class="back-link">← Back to shop</a>
+
+  @if (loading) {
+    <app-loader></app-loader>
+  } @else if (product; as p) {
+    <div class="detail-layout">
+      <app-product-gallery [image]="p.image" [alt]="p.name"></app-product-gallery>
+
+      <div class="stack stack-lg">
+        <app-product-info [product]="p"></app-product-info>
+        <app-add-to-cart-box [product]="p"></app-add-to-cart-box>
+      </div>
+    </div>
+  } @else {
+    <app-empty-state title="Product not found" text="This product may have been removed.">
+      <a routerLink="/products-list" class="btn btn-primary">Browse products</a>
+    </app-empty-state>
+  }
+</section>

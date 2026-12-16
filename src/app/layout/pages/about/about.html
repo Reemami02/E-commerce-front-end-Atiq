@@ -1,0 +1,16 @@
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  @let a = about;
+
+  <app-about-hero [title]="a.hTitle" [description]="a.hDescription"></app-about-hero>
+  <app-about-story [title]="a.storyTitle" [image]="a.storyImage" [paragraphs]="a.storyParagraphs"></app-about-story>
+  <app-about-mission-vision
+    [missionTitle]="a.mTitle"
+    [missionText]="a.mDescription"
+    [visionTitle]="a.vTitle"
+    [visionText]="a.vDescription"
+  ></app-about-mission-vision>
+  <app-about-features [features]="a.features ?? []"></app-about-features>
+  <app-about-closing [title]="a.closingTitle" [description]="a.closingDescription"></app-about-closing>
+}

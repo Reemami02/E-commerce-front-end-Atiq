@@ -1,0 +1,14 @@
+<section class="container section">
+  <div class="grid grid-2 align-center">
+    @if (src) {
+      <img class="story-img" [src]="src" [alt]="title" />
+    }
+    <div class="stack">
+      <span class="eyebrow">Our story</span>
+      <h2 class="title">{{ title }}</h2>
+      @for (p of list; track $index) {
+        <p class="muted">{{ p }}</p>
+      }
+    </div>
+  </div>
+</section>

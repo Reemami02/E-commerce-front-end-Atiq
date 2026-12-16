@@ -1,0 +1,29 @@
+<section class="container section">
+  <app-page-title eyebrow="Bag" title="Shopping cart"></app-page-title>
+
+  @if (loading) {
+    <app-loader></app-loader>
+  } @else if (cart.items.length === 0) {
+    <app-empty-state title="Your cart is empty" text="You haven't added any products yet.">
+      <a routerLink="/products-list" class="btn btn-primary">Continue shopping</a>
+    </app-empty-state>
+  } @else {
+    <app-price-change-alert [items]="cart.items" [busy]="busy" (accepted)="acceptPrices()"></app-price-change-alert>
+
+    <div class="cart-layout">
+      <div class="stack">
+        @for (item of cart.items; track $index) {
+          <app-cart-item
+            [item]="item"
+            [busy]="busy"
+            (increase)="increase($event)"
+            (decrease)="decrease($event)"
+            (remove)="remove($event)"
+          ></app-cart-item>
+        }
+      </div>
+
+      <app-cart-summary [cart]="cart" [busy]="busy" [guest]="guest" (clear)="clear()"></app-cart-summary>
+    </div>
+  }
+</section>

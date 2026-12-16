@@ -1,0 +1,16 @@
+@if (changes.length) {
+  <div class="alert alert-warn price-alert" role="alert">
+    <div class="grow stack stack-sm">
+      <strong>
+        {{ changes.length === 1 ? 'The price of a product in your cart has changed' : 'Prices of some products in your cart have changed' }}
+      </strong>
+      @for (c of changes; track c.name) {
+        <span class="small">
+          {{ c.name }}: {{ c.oldPrice | number: '1.0-2' }} EGP →
+          <strong>{{ c.newPrice | number: '1.0-2' }} EGP</strong>
+        </span>
+      }
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" [disabled]="busy" (click)="accepted.emit()">Got it</button>
+  </div>
+}

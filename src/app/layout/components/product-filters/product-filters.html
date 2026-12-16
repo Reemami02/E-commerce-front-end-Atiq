@@ -1,0 +1,35 @@
+<form class="filters card" [formGroup]="form" (ngSubmit)="apply()">
+  <app-form-field label="Search">
+    <input type="search" formControlName="name" placeholder="Product name" />
+  </app-form-field>
+
+  <app-form-field label="For">
+    <select formControlName="type" (change)="updateVisible()">
+      <option value="">Everyone</option>
+      <option value="men">Men</option>
+      <option value="women">Women</option>
+    </select>
+  </app-form-field>
+
+  <app-form-field label="Category">
+    <select formControlName="category">
+      <option value="">All categories</option>
+      @for (c of visibleCategories; track c._id) {
+        <option [value]="c._id">{{ c.name }}</option>
+      }
+    </select>
+  </app-form-field>
+
+  <app-form-field label="Min price">
+    <input type="number" formControlName="priceMin" min="0" placeholder="0" />
+  </app-form-field>
+
+  <app-form-field label="Max price">
+    <input type="number" formControlName="priceMax" min="0" placeholder="Any" />
+  </app-form-field>
+
+  <div class="filters-actions">
+    <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="reset()">Reset</button>
+  </div>
+</form>

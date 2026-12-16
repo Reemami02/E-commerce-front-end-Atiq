@@ -1,0 +1,25 @@
+@if (user; as u) {
+  <div class="user-menu">
+    <button type="button" class="user-trigger" (click)="toggle()">
+      <span class="avatar">{{ u.name.charAt(0).toUpperCase() }}</span>
+      <span class="user-name">{{ u.name }}</span>
+    </button>
+
+    @if (open) {
+      <div class="dropdown" (click)="open = false">
+        @if (u.role === 'admin') {
+          <a routerLink="/dashboard">Dashboard</a>
+        } @else {
+          <a routerLink="/my-profile">My profile</a>
+          <a routerLink="/my-orders">My orders</a>
+        }
+        <button type="button" (click)="logout()">Logout</button>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="auth-links">
+    <a routerLink="/login" class="btn btn-ghost btn-sm">Login</a>
+    <a routerLink="/signup" class="btn btn-primary btn-sm">Sign up</a>
+  </div>
+}

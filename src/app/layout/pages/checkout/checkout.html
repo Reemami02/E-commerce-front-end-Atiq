@@ -1,0 +1,22 @@
+<section class="container section">
+  <app-page-title eyebrow="Checkout" title="Confirm your order"></app-page-title>
+
+  @if (loading) {
+    <app-loader></app-loader>
+  } @else if (cart.items.length === 0) {
+    <app-empty-state title="Nothing to checkout" text="Your cart is empty.">
+      <a routerLink="/products-list" class="btn btn-primary">Continue shopping</a>
+    </app-empty-state>
+  } @else {
+    <div class="cart-layout">
+      <app-checkout-form
+        [addresses]="addresses"
+        [phone]="user?.phone ?? ''"
+        [busy]="busy"
+        (submitted)="placeOrder($event)"
+      ></app-checkout-form>
+
+      <app-order-summary [cart]="cart"></app-order-summary>
+    </div>
+  }
+</section>

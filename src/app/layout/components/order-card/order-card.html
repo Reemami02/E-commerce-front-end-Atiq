@@ -1,0 +1,16 @@
+<article class="card card-pad stack">
+  <div class="row between">
+    <div>
+      <strong>Order {{ shortId(order._id) }}</strong>
+      <div class="muted small">{{ order.createdAt | date: 'mediumDate' }}</div>
+    </div>
+    <app-status-badge [status]="order.status"></app-status-badge>
+  </div>
+
+  <app-order-items [items]="order.items"></app-order-items>
+
+  <div class="row between order-foot">
+    <span class="muted small">{{ order.address }} · {{ order.phone }}</span>
+    <strong>{{ order.total | number: '1.0-2' }} EGP</strong>
+  </div>
+</article>

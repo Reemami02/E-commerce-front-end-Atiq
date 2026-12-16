@@ -1,0 +1,43 @@
+<section class="container section">
+  <app-page-title eyebrow="Account" title="My profile"></app-page-title>
+
+  @if (loading) {
+    <app-loader></app-loader>
+  } @else if (user; as u) {
+    <div class="profile-layout">
+      <div class="card card-pad">
+        @if (editing) {
+          <app-profile-form
+            [user]="u"
+            [busy]="busy"
+            (submitted)="saveProfile($event)"
+            (cancelled)="editing = false"
+          ></app-profile-form>
+        } @else {
+          <app-profile-info [user]="u" (edit)="editing = true"></app-profile-info>
+        }
+      </div>
+
+      <div class="card card-pad">
+        <app-address-list
+          [addresses]="addresses"
+          (add)="openAddress(null)"
+          (edit)="openAddress($event)"
+          (remove)="removeAddress($event)"
+          (makeDefault)="makeDefault($event)"
+        ></app-address-list>
+      </div>
+    </div>
+  }
+</section>
+
+@if (addressOpen) {
+  <app-modal [title]="editingAddress ? 'Edit address' : 'New address'" (closed)="addressOpen = false">
+    <app-address-form
+      [address]="editingAddress"
+      [busy]="busy"
+      (submitted)="saveAddress($event)"
+      (cancelled)="addressOpen = false"
+    ></app-address-form>
+  </app-modal>
+}

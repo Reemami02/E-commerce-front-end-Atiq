@@ -1,0 +1,12 @@
+<section class="container section narrow">
+  @if (loading) {
+    <app-loader></app-loader>
+  } @else if (page; as p) {
+    <app-page-title eyebrow="Legal" [title]="p.title"></app-page-title>
+    <app-content-body [content]="p.content"></app-content-body>
+  } @else {
+    <app-empty-state title="Nothing here yet" text="This page has not been written yet.">
+      <a routerLink="/home" class="btn btn-primary">Back to home</a>
+    </app-empty-state>
+  }
+</section>

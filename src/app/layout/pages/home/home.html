@@ -1,0 +1,39 @@
+<app-hero-banner></app-hero-banner>
+
+<app-category-shortcuts></app-category-shortcuts>
+
+<section class="container section">
+  <app-page-title eyebrow="Just in" title="New arrivals" [center]="true"></app-page-title>
+
+  @if (loading) {
+    <app-loader></app-loader>
+  } @else {
+    <app-list-products
+      [products]="products"
+      emptyTitle="No new arrivals yet"
+      emptyText="Check back soon."
+    ></app-list-products>
+  }
+
+  <div class="center section-action">
+    <a routerLink="/products-list" class="btn btn-ghost">View all products</a>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <app-page-title eyebrow="Reviews" title="What our customers say" [center]="true"></app-page-title>
+
+    <div class="grid grid-3">
+      @for (t of testimonials; track t._id) {
+        <app-testimonial-card [testimonial]="t"></app-testimonial-card>
+      } @empty {
+        <p class="muted center full">No reviews yet. Be the first to share yours.</p>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="container section narrow">
+  <app-testimonial-form></app-testimonial-form>
+</section>

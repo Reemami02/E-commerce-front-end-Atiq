@@ -1,0 +1,24 @@
+<div class="stack">
+  <div class="row">
+    <span class="badge badge-muted">{{ product.type | titlecase }}</span>
+    @if (product.season !== 'all') {
+      <span class="badge badge-muted">{{ product.season | titlecase }}</span>
+    }
+    @if (product.isNewArrival) {
+      <span class="badge badge-info">New</span>
+    }
+  </div>
+
+  <h1 class="detail-name">{{ product.name }}</h1>
+  <p class="detail-price">{{ product.price | number: '1.0-2' }} EGP</p>
+
+  @if (product.description) {
+    <p class="muted">{{ product.description }}</p>
+  }
+
+  @if (product.isAvailable) {
+    <p class="small"><span class="dot dot-ok"></span> In stock ({{ product.stock }} left)</p>
+  } @else {
+    <p class="small"><span class="dot dot-danger"></span> Out of stock</p>
+  }
+</div>
