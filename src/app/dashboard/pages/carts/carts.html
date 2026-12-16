@@ -1,0 +1,7 @@
+<app-page-title eyebrow="Sales" title="Customer carts" subtitle="Carts that customers have not checked out yet."></app-page-title>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <app-carts-table [carts]="carts"></app-carts-table>
+}

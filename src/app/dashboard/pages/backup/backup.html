@@ -1,0 +1,6 @@
+<app-page-title eyebrow="System" title="Backup"></app-page-title>
+
+<div class="grid grid-2 align-start">
+  <app-backup-actions [busy]="busy" (create)="create()"></app-backup-actions>
+  <app-restore-form [busy]="busy" (submitted)="restore($event)"></app-restore-form>
+</div>

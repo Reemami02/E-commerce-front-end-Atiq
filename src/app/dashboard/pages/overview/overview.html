@@ -1,0 +1,20 @@
+<app-page-title eyebrow="Dashboard" title="Overview" subtitle="A quick look at your store."></app-page-title>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <div class="grid grid-4">
+    <app-stat-card label="Orders" [value]="orders.length" [hint]="pendingCount + ' pending'"></app-stat-card>
+    <app-stat-card label="Products" [value]="productsCount"></app-stat-card>
+    <app-stat-card label="Customers" [value]="usersCount"></app-stat-card>
+    <app-stat-card label="New messages" [value]="unseenCount"></app-stat-card>
+  </div>
+
+  <div class="section-block">
+    <div class="row between">
+      <h3>Recent orders</h3>
+      <a routerLink="/dashboard/orders" class="link-btn">View all</a>
+    </div>
+    <app-recent-orders [orders]="recent"></app-recent-orders>
+  </div>
+}

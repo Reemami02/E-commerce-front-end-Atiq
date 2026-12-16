@@ -1,0 +1,24 @@
+<app-page-title eyebrow="Inbox" title="Messages"></app-page-title>
+
+<div class="tabs">
+  <button type="button" [class.active]="!onlyUnseen" (click)="showOnlyUnseen(false)">All</button>
+  <button type="button" [class.active]="onlyUnseen" (click)="showOnlyUnseen(true)">
+    Unseen ({{ unseenCount }})
+  </button>
+</div>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <app-messages-table
+    [messages]="visible"
+    (read)="read($event)"
+    (statusChange)="changeStatus($event)"
+  ></app-messages-table>
+}
+
+@if (selected; as message) {
+  <app-modal title="Message" (closed)="selected = null">
+    <app-message-details [message]="message"></app-message-details>
+  </app-modal>
+}

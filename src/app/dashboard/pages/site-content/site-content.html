@@ -1,0 +1,25 @@
+<app-page-title eyebrow="Website" title="Site content" subtitle="Edit the pages customers read."></app-page-title>
+
+<div class="tabs">
+  <button type="button" [class.active]="tab === 'about'" (click)="tab = 'about'">About</button>
+  <button type="button" [class.active]="tab === 'contact'" (click)="tab = 'contact'">Contact info</button>
+  <button type="button" [class.active]="tab === 'legal'" (click)="tab = 'legal'">Legal pages</button>
+</div>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <div class="card card-pad">
+    @switch (tab) {
+      @case ('about') {
+        <app-about-form [about]="about" [busy]="busy" (submitted)="saveAbout($event)"></app-about-form>
+      }
+      @case ('contact') {
+        <app-contact-info-form [info]="contact" [busy]="busy" (submitted)="saveContact($event)"></app-contact-info-form>
+      }
+      @case ('legal') {
+        <app-page-content-form [pages]="pages" [busy]="busy" (submitted)="savePage($event)"></app-page-content-form>
+      }
+    }
+  </div>
+}

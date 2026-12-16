@@ -1,0 +1,25 @@
+<app-page-title eyebrow="Catalog" title="Categories">
+  <button type="button" class="btn btn-primary btn-sm" (click)="openForm(null)">Add category</button>
+</app-page-title>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <app-categories-table
+    [categories]="categories"
+    (edit)="openForm($event)"
+    (remove)="remove($event)"
+  ></app-categories-table>
+}
+
+@if (formOpen) {
+  <app-modal [title]="editing ? 'Edit category' : 'New category'" (closed)="formOpen = false">
+    <app-category-form
+      [category]="editing"
+      [categories]="categories"
+      [busy]="busy"
+      (submitted)="save($event)"
+      (cancelled)="formOpen = false"
+    ></app-category-form>
+  </app-modal>
+}

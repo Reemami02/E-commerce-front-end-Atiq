@@ -1,0 +1,24 @@
+<app-page-title eyebrow="Sales" title="Orders">
+  <select class="select-sm" #f (change)="filterBy(f.value)">
+    <option value="">All statuses</option>
+    @for (s of statuses; track s) {
+      <option [value]="s">{{ s }}</option>
+    }
+  </select>
+</app-page-title>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <app-orders-table
+    [orders]="visible"
+    (view)="selected = $event"
+    (statusChange)="changeStatus($event)"
+  ></app-orders-table>
+}
+
+@if (selected; as order) {
+  <app-modal title="Order details" (closed)="selected = null">
+    <app-order-details [order]="order"></app-order-details>
+  </app-modal>
+}

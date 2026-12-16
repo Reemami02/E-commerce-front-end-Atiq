@@ -1,0 +1,21 @@
+<app-page-title eyebrow="Sales" title="Reports" subtitle="Delivered orders in the chosen period."></app-page-title>
+
+<app-report-filters [busy]="loading" (submitted)="load($event)"></app-report-filters>
+
+@if (loading && !report) {
+  <app-loader></app-loader>
+} @else if (report; as r) {
+  <div class="section-block">
+    <app-sales-summary [overall]="r.overallSales[0] ?? null"></app-sales-summary>
+  </div>
+
+  <div class="section-block">
+    <h3>Sales by month</h3>
+    <app-monthly-sales-chart [months]="r.monthlySales"></app-monthly-sales-chart>
+  </div>
+
+  <div class="section-block">
+    <h3>Top products</h3>
+    <app-top-products-table [products]="r.topProducts"></app-top-products-table>
+  </div>
+}

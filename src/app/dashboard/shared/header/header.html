@@ -1,0 +1,11 @@
+<header class="dash-top">
+  <strong>Admin panel</strong>
+
+  <div class="row">
+    <a routerLink="/home" class="link-btn">View store</a>
+    @if (user; as u) {
+      <span class="muted small">{{ u.name }}</span>
+    }
+    <button type="button" class="btn btn-ghost btn-sm" (click)="logout()">Logout</button>
+  </div>
+</header>

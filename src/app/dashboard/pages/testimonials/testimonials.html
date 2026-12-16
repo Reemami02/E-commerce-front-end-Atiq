@@ -1,0 +1,15 @@
+<app-page-title
+  eyebrow="Reviews"
+  title="Testimonials"
+  subtitle="Only accepted reviews are shown on the home page."
+></app-page-title>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <app-testimonials-table
+    [testimonials]="testimonials"
+    (statusChange)="changeStatus($event)"
+    (remove)="remove($event)"
+  ></app-testimonials-table>
+}

@@ -1,0 +1,20 @@
+<app-page-title eyebrow="Help" title="FAQs">
+  <button type="button" class="btn btn-primary btn-sm" (click)="openForm(null)">Add question</button>
+</app-page-title>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <app-faqs-table [faqs]="faqs" (edit)="openForm($event)" (remove)="remove($event)"></app-faqs-table>
+}
+
+@if (formOpen) {
+  <app-modal [title]="editing ? 'Edit question' : 'New question'" (closed)="formOpen = false">
+    <app-faq-form
+      [faq]="editing"
+      [busy]="busy"
+      (submitted)="save($event)"
+      (cancelled)="formOpen = false"
+    ></app-faq-form>
+  </app-modal>
+}

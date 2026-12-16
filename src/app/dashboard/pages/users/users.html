@@ -1,0 +1,19 @@
+<app-page-title eyebrow="People" title="Users">
+  <button type="button" class="btn btn-primary btn-sm" (click)="formOpen = true">Add admin</button>
+</app-page-title>
+
+@if (loading) {
+  <app-loader></app-loader>
+} @else {
+  <app-users-table [users]="users" (toggle)="toggle($event)" (remove)="remove($event)"></app-users-table>
+}
+
+@if (formOpen) {
+  <app-modal title="New admin" (closed)="formOpen = false">
+    <app-admin-form
+      [busy]="busy"
+      (submitted)="createAdmin($event)"
+      (cancelled)="formOpen = false"
+    ></app-admin-form>
+  </app-modal>
+}
