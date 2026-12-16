@@ -1,0 +1,9 @@
+@if (products.length) {
+  <div class="product-grid">
+    @for (product of products; track product._id) {
+      <app-product-card [product]="product"></app-product-card>
+    }
+  </div>
+} @else {
+  <app-empty-state [title]="emptyTitle" [text]="emptyText"></app-empty-state>
+}

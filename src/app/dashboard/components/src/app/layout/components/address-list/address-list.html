@@ -1,0 +1,30 @@
+<div class="stack">
+  <div class="row between">
+    <h3>Addresses</h3>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="add.emit()">Add address</button>
+  </div>
+
+  @for (a of addresses; track a._id) {
+    <div class="address">
+      <div class="grow">
+        <div class="row">
+          <strong class="cap">{{ a.label }}</strong>
+          @if (a.isDefault) {
+            <span class="badge badge-ok">Default</span>
+          }
+        </div>
+        <p class="muted small">{{ a.address }}</p>
+      </div>
+
+      <div class="row">
+        @if (!a.isDefault) {
+          <button type="button" class="link-btn" (click)="makeDefault.emit(a)">Make default</button>
+        }
+        <button type="button" class="link-btn" (click)="edit.emit(a)">Edit</button>
+        <button type="button" class="link-btn text-danger" (click)="remove.emit(a)">Delete</button>
+      </div>
+    </div>
+  } @empty {
+    <p class="muted small">No saved addresses yet.</p>
+  }
+</div>

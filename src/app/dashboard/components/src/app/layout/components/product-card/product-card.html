@@ -1,0 +1,20 @@
+<a class="product-card" [routerLink]="['/product', product.slug]">
+  <div class="product-img">
+    @if (image) {
+      <img [src]="image" [alt]="product.name" loading="lazy" />
+    } @else {
+      <span class="img-placeholder">No image</span>
+    }
+
+    @if (!product.isAvailable) {
+      <span class="tag tag-danger">Out of stock</span>
+    } @else if (product.isNewArrival) {
+      <span class="tag">New</span>
+    }
+  </div>
+
+  <div class="product-body">
+    <h3>{{ product.name }}</h3>
+    <p class="price">{{ product.price | number: '1.0-2' }} EGP</p>
+  </div>
+</a>

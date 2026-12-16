@@ -1,0 +1,15 @@
+<aside class="card card-pad stack summary">
+  <h3>Your order</h3>
+
+  @for (item of cart.items; track $index) {
+    <div class="row between small">
+      <span>{{ name(item) }} × {{ item.quantity }}</span>
+      <span>{{ (item.currentPrice ?? 0) * item.quantity | number: '1.0-2' }} EGP</span>
+    </div>
+  }
+
+  <div class="row between total-row">
+    <span>Total</span>
+    <strong>{{ cart.totalPrice | number: '1.0-2' }} EGP</strong>
+  </div>
+</aside>

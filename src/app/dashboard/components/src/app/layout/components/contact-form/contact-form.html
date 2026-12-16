@@ -1,0 +1,21 @@
+<form class="card card-pad stack" [formGroup]="form" (ngSubmit)="submit()">
+  <h3>Send us a message</h3>
+
+  <div class="form-grid">
+    <app-form-field label="Name" [error]="err(form.controls.name)">
+      <input type="text" formControlName="name" />
+    </app-form-field>
+
+    <app-form-field label="Email" [error]="err(form.controls.email)">
+      <input type="email" formControlName="email" />
+    </app-form-field>
+  </div>
+
+  <app-form-field label="Message" [error]="err(form.controls.message)">
+    <textarea rows="5" formControlName="message"></textarea>
+  </app-form-field>
+
+  <button type="submit" class="btn btn-primary" [disabled]="loading">
+    {{ loading ? 'Sending...' : 'Send message' }}
+  </button>
+</form>

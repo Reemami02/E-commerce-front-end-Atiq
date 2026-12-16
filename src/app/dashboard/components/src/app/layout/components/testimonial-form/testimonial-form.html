@@ -1,0 +1,30 @@
+<form class="card card-pad stack" [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <h3>Share your experience</h3>
+    <p class="muted small">Your review will appear after it is approved.</p>
+  </div>
+
+  <div class="form-grid">
+    <app-form-field label="Name" [error]="err(form.controls.name)">
+      <input type="text" formControlName="name" />
+    </app-form-field>
+
+    <app-form-field label="Rating">
+      <select formControlName="rating">
+        <option [ngValue]="5">5 - Excellent</option>
+        <option [ngValue]="4">4 - Good</option>
+        <option [ngValue]="3">3 - Okay</option>
+        <option [ngValue]="2">2 - Poor</option>
+        <option [ngValue]="1">1 - Bad</option>
+      </select>
+    </app-form-field>
+  </div>
+
+  <app-form-field label="Your review" [error]="err(form.controls.message)">
+    <textarea rows="3" formControlName="message"></textarea>
+  </app-form-field>
+
+  <button type="submit" class="btn btn-primary" [disabled]="loading">
+    {{ loading ? 'Sending...' : 'Send review' }}
+  </button>
+</form>

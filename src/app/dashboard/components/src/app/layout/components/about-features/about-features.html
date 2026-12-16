@@ -1,0 +1,13 @@
+@if (features.length) {
+  <section class="container section">
+    <div class="grid grid-4">
+      @for (f of features; track $index) {
+        <article class="feature">
+          <span class="feature-icon">{{ f.icon }}</span>
+          <h4>{{ f.title }}</h4>
+          <p class="muted small">{{ f.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
+}

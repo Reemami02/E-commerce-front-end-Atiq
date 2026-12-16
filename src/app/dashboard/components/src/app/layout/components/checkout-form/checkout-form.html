@@ -1,0 +1,25 @@
+<form class="card card-pad stack" [formGroup]="form" (ngSubmit)="submit()">
+  <h3>Delivery details</h3>
+
+  @if (addresses.length) {
+    <app-form-field label="Saved addresses">
+      <select #saved (change)="pick(saved.value)">
+        @for (a of addresses; track a._id) {
+          <option [value]="a._id" [selected]="a.isDefault">{{ a.label }} - {{ a.address }}</option>
+        }
+      </select>
+    </app-form-field>
+  }
+
+  <app-form-field label="Address" [error]="err(form.controls.address)">
+    <textarea rows="2" formControlName="address" placeholder="Street, building, city"></textarea>
+  </app-form-field>
+
+  <app-form-field label="Phone" [error]="err(form.controls.phone, 'Phone must be 11 digits')">
+    <input type="tel" formControlName="phone" placeholder="01xxxxxxxxx" />
+  </app-form-field>
+
+  <button type="submit" class="btn btn-primary" [disabled]="busy">
+    {{ busy ? 'Placing order...' : 'Place order' }}
+  </button>
+</form>

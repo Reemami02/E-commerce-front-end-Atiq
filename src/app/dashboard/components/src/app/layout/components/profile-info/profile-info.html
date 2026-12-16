@@ -1,0 +1,13 @@
+<div class="stack">
+  <div class="row between">
+    <h3>Personal details</h3>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="edit.emit()">Edit</button>
+  </div>
+
+  <dl class="info-list">
+    <div><dt>Name</dt><dd>{{ user.name }}</dd></div>
+    <div><dt>Email</dt><dd>{{ user.email }}</dd></div>
+    <div><dt>Phone</dt><dd>{{ user.phone || 'Not added' }}</dd></div>
+    <div><dt>Age</dt><dd>{{ user.age || 'Not added' }}</dd></div>
+  </dl>
+</div>

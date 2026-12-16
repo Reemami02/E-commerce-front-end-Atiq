@@ -1,0 +1,18 @@
+<div class="row add-box">
+  <app-quantity-control
+    [value]="quantity"
+    [max]="product.stock"
+    [busy]="!product.isAvailable"
+    (increase)="quantity = quantity + 1"
+    (decrease)="quantity = quantity - 1"
+  ></app-quantity-control>
+
+  <button
+    type="button"
+    class="btn btn-primary grow"
+    [disabled]="busy || !product.isAvailable"
+    (click)="add()"
+  >
+    {{ product.isAvailable ? 'Add to cart' : 'Out of stock' }}
+  </button>
+</div>

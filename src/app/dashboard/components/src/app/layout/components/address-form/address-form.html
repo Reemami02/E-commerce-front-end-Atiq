@@ -1,0 +1,25 @@
+<form class="stack" [formGroup]="form" (ngSubmit)="submit()">
+  <app-form-field label="Type">
+    <select formControlName="label">
+      <option value="home">Home</option>
+      <option value="work">Work</option>
+      <option value="others">Other</option>
+    </select>
+  </app-form-field>
+
+  <app-form-field label="Address" [error]="err(form.controls.address)">
+    <textarea rows="3" formControlName="address" placeholder="Street, building, city"></textarea>
+  </app-form-field>
+
+  <label class="check">
+    <input type="checkbox" formControlName="isDefault" />
+    <span>Use as my default address</span>
+  </label>
+
+  <div class="row">
+    <button type="submit" class="btn btn-primary" [disabled]="busy">
+      {{ busy ? 'Saving...' : 'Save address' }}
+    </button>
+    <button type="button" class="btn btn-ghost" (click)="cancelled.emit()">Cancel</button>
+  </div>
+</form>
